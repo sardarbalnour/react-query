@@ -5,11 +5,15 @@ function HomePage() {
   const fetchUsers = () =>
     axios.get("https://jsonplaceholder.typicode.com/users");
 
-  const { isLoading, data } = useQuery({
+  const { isLoading, isError, error, data } = useQuery({
     queryKey: ["users"],
     queryFn: fetchUsers,
   });
-  console.log({ isLoading, data });
+
+  console.log({ isLoading, isError, error, data });
+
+  if (isLoading) return <h1>Loading...</h1>;
+  if (isError) return <h3>Something went wrong! {error.message}</h3>;
 
   return <div>HomePage</div>;
 }
