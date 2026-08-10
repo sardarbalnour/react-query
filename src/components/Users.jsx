@@ -5,7 +5,7 @@ function Users() {
   const fetchUsers = () =>
     axios.get("https://jsonplaceholder.typicode.com/users");
 
-  const { isLoading, isError, error, data, isFetching } = useQuery({
+  const { isLoading, isError, error, data, isFetching, refetch } = useQuery({
     queryKey: ["users"],
     queryFn: fetchUsers,
     // gcTime: 500000,
@@ -13,16 +13,19 @@ function Users() {
     // refetchOnMount: false,
     // refetchOnWindowFocus: false,
     // refetchInterval: 2 * 1000,
+    enabled: false,
   });
 
   console.log({ isLoading, isError, error, data, isFetching });
 
-  if (isLoading) return <h1>Loading...</h1>;
-  if (isError) return <h3>Something went wrong! {error.message}</h3>;
+  // if (isLoading) return <h1>Loading...</h1>;
+  // if (isError) return <h3>Something went wrong! {error.message}</h3>;
 
   return (
     <div>
-      {data.data.map((user) => (
+      <button onClick={refetch}>Fetch</button>
+      {isLoading && isFetching && <h2>Loading...</h2>}
+      {data?.data.map((user) => (
         <h6 key={user.id}>{user.name}</h6>
       ))}
     </div>
