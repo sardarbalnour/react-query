@@ -8,8 +8,11 @@ function Users() {
   const { isLoading, isError, error, data, isFetching } = useQuery({
     queryKey: ["users"],
     queryFn: fetchUsers,
-    gcTime: 500000,
-    staleTime: 10 * 1000,
+    // gcTime: 500000,
+    // staleTime: 10 * 1000,
+    // refetchOnMount: false,
+    // refetchOnWindowFocus: false,
+    // refetchInterval: 2 * 1000,
   });
 
   console.log({ isLoading, isError, error, data, isFetching });
