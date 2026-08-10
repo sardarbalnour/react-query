@@ -1,21 +1,9 @@
-import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
+import { Link } from "react-router-dom"
 
 function HomePage() {
-  const fetchUsers = () =>
-    axios.get("https://jsonplaceholder.typicode.com/users");
-
-  const { isLoading, isError, error, data } = useQuery({
-    queryKey: ["users"],
-    queryFn: fetchUsers,
-  });
-
-  console.log({ isLoading, isError, error, data });
-
-  if (isLoading) return <h1>Loading...</h1>;
-  if (isError) return <h3>Something went wrong! {error.message}</h3>;
-
-  return <div>HomePage</div>;
+  return (
+    <div><Link to="/users">Users</Link></div>
+  )
 }
 
-export default HomePage;
+export default HomePage
