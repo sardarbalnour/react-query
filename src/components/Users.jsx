@@ -9,6 +9,7 @@ function Users() {
     queryKey: ["users"],
     queryFn: fetchUsers,
     gcTime: 500000,
+    staleTime: 10 * 1000,
   });
 
   console.log({ isLoading, isError, error, data, isFetching });
