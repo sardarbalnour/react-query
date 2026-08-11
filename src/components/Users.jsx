@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
 function Users() {
   const fetchUsers = () =>
@@ -26,7 +27,9 @@ function Users() {
       <button onClick={refetch}>Fetch</button>
       {isLoading && isFetching && <h2>Loading...</h2>}
       {data?.data.map((user) => (
-        <h6 key={user.id}>{user.name}</h6>
+        <Link to={`/users/${user.id}`} key={user.id}>
+          <h6>{user.name}</h6>
+        </Link>
       ))}
     </div>
   );
