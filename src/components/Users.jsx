@@ -1,26 +1,11 @@
-import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
 import { Link } from "react-router-dom";
+import { useUserData } from "../hooks/queries";
 
 function Users() {
-  const fetchUsers = () =>
-    axios.get("https://jsonplaceholder.typicode.com/users");
-
-  const { isLoading, isError, error, data, isFetching, refetch } = useQuery({
-    queryKey: ["users"],
-    queryFn: fetchUsers,
-    // gcTime: 500000,
-    // staleTime: 10 * 1000,
-    // refetchOnMount: false,
-    // refetchOnWindowFocus: false,
-    // refetchInterval: 2 * 1000,
-    enabled: false,
-  });
+  const { isLoading, isError, error, data, isFetching, refetch } =
+    useUserData();
 
   console.log({ isLoading, isError, error, data, isFetching });
-
-  // if (isLoading) return <h1>Loading...</h1>;
-  // if (isError) return <h3>Something went wrong! {error.message}</h3>;
 
   return (
     <div>
