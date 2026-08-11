@@ -5,6 +5,7 @@ import { Route, Routes } from "react-router-dom";
 import HomePage from "./components/HomePage";
 import Users from "./components/Users";
 import UserDetail from "./components/UserDetail";
+import Form from "./components/Form";
 
 function App() {
   const queryClient = new QueryClient();
@@ -15,6 +16,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/users" element={<Users />} />
         <Route path="/users/:id" element={<UserDetail />} />
+        <Route path="/form" element={<Form />} />
       </Routes>
       <ReactQueryDevtools />
     </QueryClientProvider>
